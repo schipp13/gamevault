@@ -1,0 +1,27 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug React Practice Lab",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173/labs/debugger/index.html",
+      "webRoot": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "Debug React Frontend",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173/",
+      "webRoot": "${workspaceFolder}/frontend"
+    },
+    {
+      "type": "java",
+      "name": "Attach Spring Boot (5005)",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005
+    }
+  ]
+}

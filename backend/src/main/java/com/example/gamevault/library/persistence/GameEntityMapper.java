@@ -1,0 +1,39 @@
+package com.example.gamevault.library.persistence;
+
+import com.example.gamevault.library.domain.Game;
+import com.example.gamevault.library.domain.PlaySession;
+
+public final class GameEntityMapper {
+    private GameEntityMapper() {}
+
+    public static Game toDomain(GameEntity e) {
+        var sessions = e.sessions().stream()
+            .map(s -> new PlaySession(s.id(), s.playedOn(), s.minutes())).toList();
+        return new Game(e.id(), e.title(), e.platform(), e.genre(), e.description(),
+            e.status(), e.favorite(), e.progress(), e.rating(), e.review(), sessions);
+    }
+
+    public static GameEntity newEntity(Game game) {
+        if (game.id() != null || !game.sessions().isEmpty()) {
+            throw new IllegalArgumentException("New games must not have an ID or sessions.");
+        }
+        GameEntity entity = new GameEntity();
+        copyDetails(game, entity);
+        return entity;
+    }
+
+    // Copy scalar values only. Never replace the managed collection or ID.
+    public static void copyDetails(Game game, GameEntity entity) {
+        entity.applyDetails(game.title(), game.platform(), game.genre(), game.description(),
+            game.status(), game.favorite(), game.progress(), game.rating(), game.review());
+    }
+
+    public static void appendSession(GameEntity entity, PlaySession session) {
+        if (session.id() != null) throw new IllegalArgumentException("Expected a new session.");
+        entity.appendSession(new PlaySessionEntity(entity, session.playedOn(), session.minutes()));
+    }
+
+    public static void removeSession(GameEntity entity, long sessionId) {
+        entity.removeSession(sessionId);
+    }
+}
