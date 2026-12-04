@@ -10,4 +10,8 @@ public record PlaySession(Long id, LocalDate playedOn, int minutes) {
             throw new LibraryRuleViolation("Session must be between 1 and 1440 minutes.");
         }
     }
+
+    public PlaySession update(LocalDate playedOn, int minutes) {
+        return new PlaySession(id, playedOn, minutes);
+    }
 }

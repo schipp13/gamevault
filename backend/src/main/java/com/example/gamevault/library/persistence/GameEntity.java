@@ -70,6 +70,16 @@ public class GameEntity {
         sessions.add(session); 
     }
 
+    void updateSession(long sessionId, java.time.LocalDate playedOn, int minutes) {
+        for (PlaySessionEntity session : sessions) {
+            if (Objects.equals(session.id(), sessionId)) {
+                session.update(playedOn, minutes);
+                return;
+            }
+        }
+        throw new IllegalStateException("Mapped session not found: " + sessionId);
+    }
+
     void removeSession(long sessionId) {
         var iterator = sessions.iterator();
         while (iterator.hasNext()) {

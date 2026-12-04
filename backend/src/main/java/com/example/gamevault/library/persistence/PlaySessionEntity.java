@@ -31,6 +31,12 @@ public class PlaySessionEntity {
         this.minutes = minutes;
     }
 
+    // Update the played date and duration in minutes for this PlaySessionEntity.
+    void update(LocalDate playedOn, int minutes) {
+        this.playedOn = playedOn;
+        this.minutes = minutes;
+    }
+
     // Only called when removing an owned child that will be deleted.
     void detachFromGame() { this.game = null; }
 
