@@ -43,6 +43,14 @@ public class GameController {
         return service.addSession(id, request);
     }
 
+    @PutMapping("/{id}/sessions/{sessionId}")
+    public GameDetails updateSession(@PathVariable("id") long id, 
+                                     @PathVariable("sessionId") long sessionId,
+                                     @Valid @RequestBody SessionRequest request) {
+        return service.updateSession(id, sessionId, request);
+    }
+
+
     @DeleteMapping("/{id}/sessions/{sessionId}")
     public GameDetails deleteSession(@PathVariable("id") long id,
                                   @PathVariable("sessionId") long sessionId) {

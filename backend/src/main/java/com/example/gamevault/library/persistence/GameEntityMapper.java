@@ -33,6 +33,11 @@ public final class GameEntityMapper {
         entity.appendSession(new PlaySessionEntity(entity, session.playedOn(), session.minutes()));
     }
 
+    public static void updateSession(GameEntity entity, long sessionId, 
+                                     java.time.LocalDate playedOn, int minutes) {
+        entity.updateSession(sessionId, playedOn, minutes);
+    }
+
     public static void removeSession(GameEntity entity, long sessionId) {
         entity.removeSession(sessionId);
     }

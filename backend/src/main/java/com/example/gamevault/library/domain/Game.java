@@ -71,6 +71,14 @@ public class Game {
         return session;
     }
 
+    public void updateSession(long sessionId, LocalDate playedOn, int minutes) {
+        PlaySession session = sessions.stream()
+            .filter(s -> Objects.equals(s.id(), sessionId))
+            .findFirst()
+            .orElseThrow(() -> new LibraryNotFound("Session not found: " + sessionId));
+        session.update(playedOn, minutes);
+    }
+
     public void removeSession(long sessionId) {
         if (!sessions.removeIf(s -> Objects.equals(s.id(), sessionId))) {
             throw new LibraryNotFound("Session not found: " + sessionId);

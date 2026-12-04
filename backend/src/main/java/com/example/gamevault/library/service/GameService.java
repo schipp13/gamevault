@@ -57,6 +57,16 @@ public class GameService implements LibrarySummaryReader {
     }
 
     @Transactional
+    public GameDetails updateSession(long id, long sessionId, SessionRequest request) {
+        if (request.minutes() == null) throw new LibraryRuleViolation("Minutes are required.");
+        GameEntity entity = requireEntity(id);
+        Game game = GameEntityMapper.toDomain(entity);
+        game.updateSession(sessionId, request.playedOn(), request.minutes());
+        GameEntityMapper.updateSession(entity, sessionId, request.playedOn(), request.minutes());
+        return details(entity);
+    }
+
+    @Transactional
     public GameDetails deleteSession(long id, long sessionId) {
         GameEntity entity = requireEntity(id);
         Game game = GameEntityMapper.toDomain(entity);
