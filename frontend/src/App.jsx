@@ -104,7 +104,7 @@ export default function App() {
   function replaceGame(game) {
     setGames(old => old.map(item => item.id === game.id ? game : item))
   }
-
+  
   function save(body) {
     const current = editing?.game
     return mutate(
@@ -147,6 +147,7 @@ export default function App() {
         onEdit={() => setEditing({ game: selected })}
         onDelete={() => remove(selected)}
         onSession={body => mutate(() => gamesApi.addSession(selected.id, body), replaceGame)}
+        onEditSession={(id, body) => mutate(() => gamesApi.updateSession(selected.id, id, body), replaceGame)}
         onRemoveSession={id => mutate(() => gamesApi.removeSession(selected.id, id), replaceGame)} />
     }
 
