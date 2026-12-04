@@ -22,5 +22,6 @@ export const gamesApi = {
   update: (id, body) => request(`${base}/${id}`, { method: 'PUT', body }),
   remove: id => request(`${base}/${id}`, { method: 'DELETE' }),
   addSession: (id, body) => request(`${base}/${id}/sessions`, { method: 'POST', body }),
+  updateSession: (id, sessionId, body) => request(`${base}/${id}/sessions/${sessionId}`, { method: 'PUT', body }),
   removeSession: (id, sessionId) => request(`${base}/${id}/sessions/${sessionId}`, { method: 'DELETE' }),
 }
