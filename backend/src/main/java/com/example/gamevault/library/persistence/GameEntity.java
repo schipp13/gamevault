@@ -104,4 +104,5 @@ public class GameEntity {
     public Integer rating() { return rating; }
     public String review() { return review; }
     public List<PlaySessionEntity> sessions() { return List.copyOf(sessions); }
+    public PurchaseInfo purchaseInfo() { return purchaseInfo; }
 }
