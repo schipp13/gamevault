@@ -44,9 +44,9 @@ export default function GameDetails({ game, onEdit, onDelete, onBack, onSession,
         <div id="purchase-info">
           <h3>Purchase Information</h3>
             <ul>
-              <li><label>Purcahse Date</label><label>12/07/2026</label></li>
-              <li><label>Purchase From</label><label>Steam</label></li>
-              <li><label>Purchase Price</label><label><b>$39.99 USD</b></label></li>
+              <li><label>Purcahse Date</label><label>{ game.purchaseInfo?.purchasedOn }</label></li>
+              <li><label>Purchase From</label><label>{ game.purchaseInfo?.purchasedFrom}</label></li>
+              <li><label>Purchase Price</label><label><b>${ game.purchaseInfo?.purchasePrice?.toFixed(2) ?? 0.00.toFixed(2)} USD</b></label></li>
             </ul>
         </div>
       </div>

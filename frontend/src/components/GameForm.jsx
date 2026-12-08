@@ -1,15 +1,24 @@
 import { useState } from 'react'
-import { toForm, toRequest } from '../library.js'
+import { toForm, toRequest, todayLocal } from '../library.js'
 
 export default function GameForm({ initial, onSave, onCancel, busy }) {
   const [form, setForm] = useState(() => toForm(initial))
+  const [purchaseDate, setPurchaseDate] = useState(initial?.purchaseInfo?.purchasedOn ?? '')
+  const [purchaseFrom, setPurchaseFrom] = useState(initial?.purchaseInfo?.purchasedFrom ?? '')
+  const [purchasePrice, setPurchasePrice] = useState(initial?.purchaseInfo?.purchasePrice ?? '')
+
   function change(event) {
     const { name, value, type, checked } = event.target
     setForm(previous => ({ ...previous, [name]: type === 'checkbox' ? checked : value,
       ...(name === 'status' && value === 'COMPLETED' ? { progress: 100 } : {}) }))
+    
+    setPurchaseDate(previous => name === 'purchasedOn' ? value : previous)
+    setPurchaseFrom(previous => name === 'purchasedFrom' ? value : previous)
+    setPurchasePrice(previous => name === 'purchasePrice' ? parseFloat(value) : previous)
   }
 
-  function submit(event) { event.preventDefault(); if (!busy) onSave(toRequest(form)) }
+  function submit(event) { event.preventDefault(); if (!busy) onSave(toRequest({ ...form, purchaseInfo: { purchasedOn: purchaseDate, purchasedFrom: purchaseFrom, purchasePrice: purchasePrice } })) }
+
   return <section className="panel" aria-labelledby="form-title">
     <h2 id="form-title">{initial ? 'Edit game' : 'Add a game'}</h2>
     <form onSubmit={submit} className="game-form">
@@ -25,6 +34,10 @@ export default function GameForm({ initial, onSave, onCancel, busy }) {
       <label>Rating<select disabled={busy} name="rating" value={form.rating} onChange={change}>
         <option value="">Not rated</option>{[1,2,3,4,5].map(n => <option key={n} value={n}>{n}/5</option>)}
       </select></label>
+      <label>Purchase Date<input disabled={busy} type="date" name="purchasedOn" max={todayLocal()} value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></label>
+      <label>Purchase From<input disabled={busy} name="purchasedFrom" value={purchaseFrom} onChange={(e) => setPurchaseFrom(e.target.value)} maxLength={100} /></label>
+      <label>Purchase Price<input disabled={busy} type="number" name="purchasePrice" min="0" step="0.01" value={purchasePrice} onChange={(e) => setPurchasePrice(parseFloat(e.target.value))} /></label>
+      
       <label className="wide">Description<textarea disabled={busy} name="description" value={form.description ?? ''} onChange={change} maxLength={1500} /></label>
       <label className="wide">Personal review<textarea disabled={busy} name="review" value={form.review ?? ''} onChange={change} maxLength={2000} /></label>
       <label className="check wide"><input disabled={busy} type="checkbox" name="favorite" checked={form.favorite} onChange={change} /> Favorite this game</label>

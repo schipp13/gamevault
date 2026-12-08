@@ -1,6 +1,7 @@
 package com.example.gamevault.library.dto;
 
 import com.example.gamevault.library.domain.GameStatus;
+import com.example.gamevault.library.domain.PurchaseInfo;
 import java.util.List;
 
 public record GameDetails(

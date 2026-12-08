@@ -1,6 +1,7 @@
 export const blankGame = {
   title: '', platform: 'PC', genre: '', description: '',
   status: 'BACKLOG', favorite: false, progress: 0, rating: '', review: '',
+  purchaseInfo: { purchasedOn: '', purchasedFrom: '', purchasePrice: '' },
 }
 export const statusLabel = { BACKLOG: 'Backlog', PLAYING: 'Playing', COMPLETED: 'Completed' }
 // Copy only editable values into form state, not identity or session history.
@@ -22,9 +23,14 @@ export function toRequest(game) {
     title: game.title.trim(), platform: game.platform.trim(), genre: game.genre.trim(),
     description: game.description ?? '', status: game.status, favorite: game.favorite,
     progress: Number(game.progress), rating: game.rating == null || game.rating === '' ? null : Number(game.rating),
-    review: game.review ?? '',
+    review: game.review ?? '', purchaseInfo: {
+      purchasedOn: game.purchaseInfo?.purchasedOn ?? '',
+      purchasedFrom: game.purchaseInfo?.purchasedFrom ?? '',
+      purchasePrice: game.purchaseInfo?.purchasePrice == null || game.purchaseInfo?.purchasePrice === '' ? null : Number(game.purchaseInfo?.purchasePrice),
+    }
   }
 }
+
 export function filterGames(games, { search = '', status = 'ALL', favorites = false, sort = 'title' } = {}) {
   const term = search.trim().toLowerCase()
   return games.filter(g => (!favorites || g.favorite) &&
@@ -35,7 +41,9 @@ export function filterGames(games, { search = '', status = 'ALL', favorites = fa
 export function formatTime(minutes) {
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`
 }
+
 export function todayLocal() {
   const now = new Date()
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
+
