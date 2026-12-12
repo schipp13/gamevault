@@ -133,12 +133,16 @@ export default function App() {
     )
   }
 
+  function isDuplicate(title, platform){
+    return games.some(x => x.title === title &&  x.platform === platform);
+  }
+
   function renderContent() {
     if (games === null) return null
 
     if (editing) {
       return <GameForm key={editing.game?.id ?? 'new'} initial={editing.game}
-        onSave={save} onCancel={() => setEditing(null)} busy={disabled} />
+        onSave={save} onCancel={() => setEditing(null)} busy={disabled} isDuplicate={isDuplicate} />
     }
 
     if (selected) {
