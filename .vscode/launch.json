@@ -19,7 +19,7 @@
     {
       "type": "java",
       "name": "Attach Spring Boot (5005)",
-      "request": "attach",
+      "request": "launch",
       "hostName": "127.0.0.1",
       "port": 5005
     }

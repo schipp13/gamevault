@@ -7,8 +7,10 @@ export default function GameDetails({ game, onEdit, onDelete, onBack, onSession,
   const [minutes, setMinutes] = useState('30')
   const [editingSession, setEditingSession] = useState(null)
 
-  function submit(event) { event.preventDefault(); 
-    if (!busy) onSession({ playedOn: date, minutes: Number(minutes) }) }
+  function submit(event) { 
+    event.preventDefault(); 
+    if (!busy) onSession({ playedOn: date, minutes: Number(minutes) }) 
+  }
 
   async function handleSaveEdit(updatedData) {
     if (busy) return
@@ -44,9 +46,11 @@ export default function GameDetails({ game, onEdit, onDelete, onBack, onSession,
         <div id="purchase-info">
           <h3>Purchase Information</h3>
             <ul>
-              <li><label>Purcahse Date</label><label>{ game.purchaseInfo?.purchasedOn }</label></li>
-              <li><label>Purchase From</label><label>{ game.purchaseInfo?.purchasedFrom}</label></li>
-              <li><label>Purchase Price</label><label><b>${ game.purchaseInfo?.purchasePrice?.toFixed(2) ?? 0.00.toFixed(2)} USD</b></label></li>
+              <li><label>Purcahse Date</label><label>{game.purchaseInfo?.purchasedOn}</label></li>
+              <li><label>Purchase From</label><label>{game.purchaseInfo?.purchasedFrom}</label></li>
+              <li><label>Purchase Price</label><label><b>{Number(game.purchaseInfo?.purchasePrice) === 0 && game.purchaseInfo?.purchaseStatus === "UNKNOWN" ? 'UNKNOWN' :
+                                                           Number(game.purchaseInfo?.purchasePrice) === 0 && game.purchaseInfo?.purchaseStatus === "FREE" ? 'FREE' :
+                                                               `$${Number(game.purchaseInfo?.purchasePrice).toFixed(2)} USD`}</b></label></li>
             </ul>
         </div>
       </div>

@@ -374,6 +374,13 @@ progress {
   gap: 6px;
 }
 
+.game-form hr {
+  grid-column: 1 / -1;
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 8px 0;
+}
+
 .game-form .wide {
   grid-column: 1 / -1;
 }

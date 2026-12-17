@@ -50,7 +50,7 @@ public final class GameEntityMapper {
         if(entity == null){
             return null;
         }
-        return new PurchaseInfo(entity.getPurchasedOn(), entity.getPurchasedFrom(), entity.getPurchasePrice());
+        return new PurchaseInfo(entity.getPurchasedOn(), entity.getPurchasedFrom(), entity.getPurchasePrice(), entity.getPurchaseStatus());
     }
 
     private static PurchaseInfoEmbeddable toEmbeddable(PurchaseInfo purchaseInfo) {
@@ -61,7 +61,8 @@ public final class GameEntityMapper {
         return new PurchaseInfoEmbeddable(
             purchaseInfo.purchasedOn(),
             purchaseInfo.purchasedFrom(),
-            purchaseInfo.purchasePrice()
+            purchaseInfo.purchasePrice(),
+            purchaseInfo.purchaseStatus()
         );
     }
 }

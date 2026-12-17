@@ -28,6 +28,7 @@ public final class GameMapper {
     public static GameDetails toDetails(Game g) {
         var sessions = g.sessions().stream()
             .map(s -> new SessionDetails(s.id(), s.playedOn(), s.minutes())).toList();
+            
         return new GameDetails(g.id(), g.title(), g.platform(), g.genre(), g.description(),
             g.status(), g.favorite(), g.progress(), g.rating(), g.review(),
             g.totalMinutes(), sessions, g.purchaseInfo());

@@ -69,6 +69,6 @@ class GamePersistenceTest {
     private GameRequest request(String title, int progress) {
         return new GameRequest(title, "PC", "RPG", null,
             GameStatus.PLAYING, false, progress, null, null, 
-            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99)));
+            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99), ""));
     }
 }

@@ -22,7 +22,7 @@ class GameServiceTest {
     private GameRequest request(GameStatus status, int progress) {
       return new GameRequest("Test Game", "PC", "RPG", "A test game",
             status, false, progress, 5, "Great game!",
-            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99)));
+            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99), ""));
     }
 
     private GameEntity existingEntity() {
@@ -84,6 +84,7 @@ class GameServiceTest {
         assertThrows(LibraryNotFound.class, () -> service.deleteSession(7, 99));
         assertEquals(1, entity.sessions().size());
     }
+    
     @Test void addingSessionReturnsGeneratedIdentity() {
         var entity = existingEntity();
         when(repository.findById(7L)).thenReturn(Optional.of(entity));
