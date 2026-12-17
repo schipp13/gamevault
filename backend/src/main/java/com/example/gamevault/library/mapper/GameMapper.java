@@ -7,25 +7,31 @@ import java.util.List;
 
 public final class GameMapper {
     private GameMapper() {}
-
+    
     public static Game fromRequest(GameRequest r) {
         requireFields(r);
+
         return new Game(null, r.title(), r.platform(), r.genre(), r.description(),
-            r.status(), r.favorite(), r.progress(), r.rating(), r.review(), List.of());
+            r.status(), r.favorite(), r.progress(), r.rating(), r.review(), List.of(), r.purchaseInfo());    
     }
 
     public static void applyRequest(GameRequest r, Game g) {
         requireFields(r);
         g.changeDetails(r.title(), r.platform(), r.genre(), r.description(),
             r.status(), r.favorite(), r.progress(), r.rating(), r.review());
+
+        if(r.purchaseInfo() != null) {
+            g.updatePurchaseInfo(r.purchaseInfo());
+        }      
     }
 
     public static GameDetails toDetails(Game g) {
         var sessions = g.sessions().stream()
             .map(s -> new SessionDetails(s.id(), s.playedOn(), s.minutes())).toList();
+            
         return new GameDetails(g.id(), g.title(), g.platform(), g.genre(), g.description(),
             g.status(), g.favorite(), g.progress(), g.rating(), g.review(),
-            g.totalMinutes(), sessions);
+            g.totalMinutes(), sessions, g.purchaseInfo());
     }
 
     private static void requireFields(GameRequest r) {

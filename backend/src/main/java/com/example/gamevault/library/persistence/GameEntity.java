@@ -49,6 +49,9 @@ public class GameEntity {
     @OrderBy("playedOn DESC, id DESC")
     private List<PlaySessionEntity> sessions = new ArrayList<>();
 
+    @Embedded
+    private PurchaseInfoEmbeddable purchaseInfo;
+
     protected GameEntity() {} // JPA constructor; mapper is in this package.
 
     void applyDetails(String title, String platform, String genre,
@@ -91,6 +94,14 @@ public class GameEntity {
             }
         }
         throw new IllegalStateException("Mapped session not found: " + sessionId);
+    }
+
+    void setPurchaseInfo(PurchaseInfoEmbeddable purchaseInfo) {
+        this.purchaseInfo = purchaseInfo;
+    }
+
+    PurchaseInfoEmbeddable getPurchaseInfo() {
+        return purchaseInfo;
     }
 
     public Long id() { return id; }

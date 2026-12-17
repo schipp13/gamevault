@@ -1,6 +1,9 @@
 package com.example.gamevault.library.dto;
 
 import com.example.gamevault.library.domain.GameStatus;
+import com.example.gamevault.library.domain.PurchaseInfo;
+
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 public record GameRequest(
@@ -12,5 +15,6 @@ public record GameRequest(
     @NotNull Boolean favorite,
     @NotNull @Min(0) @Max(100) Integer progress,
     @Min(1) @Max(5) Integer rating,
-    @Size(max = 2000) String review
+    @Size(max = 2000) String review,
+    @Valid PurchaseInfo purchaseInfo
 ) {}

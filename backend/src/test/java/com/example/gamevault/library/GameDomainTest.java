@@ -6,12 +6,13 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
+import java.math.BigDecimal;
 
 class GameDomainTest {
     private Game game() {
         return new Game(7L, "Cinder Vale", "PC", "RPG", null,
             GameStatus.PLAYING, true, 60, 4, null,
-            List.of(new PlaySession(11L, LocalDate.of(2025, 1, 1), 90)));
+            List.of(new PlaySession(11L, LocalDate.of(2025, 1, 1), 90)), new PurchaseInfo(LocalDate.of(2025, 1, 1), "", new BigDecimal("39.99"), ""));
     }
 
     @Test void failedUpdateLeavesStateUnchanged() {
@@ -32,4 +33,25 @@ class GameDomainTest {
         game.removeSession(11);
         assertEquals(30, game.totalMinutes());
     }
+
+    @Test void purchaseInfoCannotBeNull() {
+        var game = game();
+        game.updatePurchaseInfo(new PurchaseInfo(LocalDate.of(2025, 1, 1), "Steam", new BigDecimal("39.99"), "Paid"));
+        assertThrows(LibraryRuleViolation.class, () -> game.updatePurchaseInfo(null));
+        assertNotNull(game.purchaseInfo());
+        assertEquals("Steam", game.purchaseInfo().purchasedFrom());
+        assertEquals(new BigDecimal("39.99"), game.purchaseInfo().purchasePrice());
+        assertEquals(LocalDate.of(2025, 1, 1), game.purchaseInfo().purchasedOn());
+    }
+
+     @Test void purchaseStatusIsFree() {
+        var game = game();
+        game.updatePurchaseInfo(new PurchaseInfo(LocalDate.of(2025, 1, 1), "Steam", new BigDecimal("39.99"), "Free"));
+        assertThrows(LibraryRuleViolation.class, () -> game.updatePurchaseInfo(null));
+        assertNotNull(game.purchaseInfo());
+        assertEquals("Steam", game.purchaseInfo().purchasedFrom());
+        assertEquals(new BigDecimal("39.99"), game.purchaseInfo().purchasePrice());
+        assertEquals(LocalDate.of(2025, 1, 1), game.purchaseInfo().purchasedOn());
+    }
+
 }

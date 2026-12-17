@@ -3,6 +3,7 @@ package com.example.gamevault.library;
 import com.example.gamevault.library.domain.GameStatus;
 import com.example.gamevault.library.dto.GameRequest;
 import com.example.gamevault.library.dto.SessionRequest;
+import com.example.gamevault.library.domain.PurchaseInfo;
 import com.example.gamevault.library.exception.LibraryNotFound;
 import com.example.gamevault.library.persistence.GameRepository;
 import com.example.gamevault.library.service.GameService;
@@ -14,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -66,6 +68,7 @@ class GamePersistenceTest {
 
     private GameRequest request(String title, int progress) {
         return new GameRequest(title, "PC", "RPG", null,
-            GameStatus.PLAYING, false, progress, null, null);
+            GameStatus.PLAYING, false, progress, null, null, 
+            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99), ""));
     }
 }

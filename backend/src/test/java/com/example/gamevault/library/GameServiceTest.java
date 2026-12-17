@@ -13,14 +13,16 @@ import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import java.math.BigDecimal;
 
 class GameServiceTest {
     private final GameRepository repository = mock(GameRepository.class);
     private final GameService service = new GameService(repository);
 
     private GameRequest request(GameStatus status, int progress) {
-        return new GameRequest("Cinder Vale", "PC", "RPG", "Adventure",
-            status, true, progress, 4, "Great exploration");
+      return new GameRequest("Test Game", "PC", "RPG", "A test game",
+            status, false, progress, 5, "Great game!",
+            new PurchaseInfo(LocalDate.of(2024, 1, 1), "Steam", BigDecimal.valueOf(59.99), ""));
     }
 
     private GameEntity existingEntity() {
@@ -82,6 +84,7 @@ class GameServiceTest {
         assertThrows(LibraryNotFound.class, () -> service.deleteSession(7, 99));
         assertEquals(1, entity.sessions().size());
     }
+    
     @Test void addingSessionReturnsGeneratedIdentity() {
         var entity = existingEntity();
         when(repository.findById(7L)).thenReturn(Optional.of(entity));

@@ -20,27 +20,33 @@ public class Game {
     private Integer rating;
     private String review;
     private final List<PlaySession> sessions;
+    private PurchaseInfo purchaseInfo;
 
     // A null ID means a new game. Existing IDs and sessions come from persistence.
     public Game(Long id, String title, String platform, String genre,
                 String description, GameStatus status, boolean favorite,
                 int progress, Integer rating, String review,
-                List<PlaySession> sessions) {
+                List<PlaySession> sessions, PurchaseInfo purchaseInfo) {
+                    
         this.id = id;
         this.sessions = new ArrayList<>(sessions);
         changeDetails(title, platform, genre, description, status, favorite,
             progress, rating, review);
+
+        this.purchaseInfo = purchaseInfo;
     }
 
     public void changeDetails(String title, String platform, String genre,
                               String description, GameStatus status, boolean favorite,
                               int progress, Integer rating, String review) {
+
         // Validate everything before mutating anything.
         String cleanTitle = required(title, 120, "Title");
         String cleanPlatform = required(platform, 60, "Platform");
         String cleanGenre = required(genre, 60, "Genre");
         checkLength(description, 1500, "Description");
         checkLength(review, 2000, "Review");
+
         if (status == null) throw new LibraryRuleViolation("Status is required.");
         if (progress < 0 || progress > 100) {
             throw new LibraryRuleViolation("Progress must be between 0 and 100.");
@@ -51,6 +57,7 @@ public class Game {
         if (rating != null && (rating < 1 || rating > 5)) {
             throw new LibraryRuleViolation("Rating must be between 1 and 5.");
         }
+
         this.title = cleanTitle;
         this.platform = cleanPlatform;
         this.genre = cleanGenre;
@@ -59,7 +66,17 @@ public class Game {
         this.favorite = favorite;
         this.progress = progress;
         this.rating = rating;
-        this.review = review;
+        this.review = review;        
+    }
+
+    public void updatePurchaseInfo(PurchaseInfo purchaseInfo) {
+        if (purchaseInfo == null) {
+            throw new LibraryRuleViolation(
+                "Purchase information cannot be null."
+            );
+        }   
+
+        this.purchaseInfo = purchaseInfo;
     }
 
     public PlaySession addSession(LocalDate playedOn, int minutes) {
@@ -120,4 +137,6 @@ public class Game {
                     Comparator.nullsLast(Comparator.reverseOrder()))
         ).toList();
     }
+    public PurchaseInfo purchaseInfo(){ return purchaseInfo;}
+
 }
