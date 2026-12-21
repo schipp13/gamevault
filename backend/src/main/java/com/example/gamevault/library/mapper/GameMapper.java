@@ -12,13 +12,13 @@ public final class GameMapper {
         requireFields(r);
 
         return new Game(null, r.title(), r.platform(), r.genre(), r.description(),
-            r.status(), r.favorite(), r.progress(), r.rating(), r.review(), List.of(), r.purchaseInfo());    
+            r.status(), r.favorite(), r.progress(), r.rating(), r.review(), List.of(), r.purchaseInfo(), r.archived());    
     }
 
     public static void applyRequest(GameRequest r, Game g) {
         requireFields(r);
         g.changeDetails(r.title(), r.platform(), r.genre(), r.description(),
-            r.status(), r.favorite(), r.progress(), r.rating(), r.review());
+            r.status(), r.favorite(), r.progress(), r.rating(), r.review(), r.archived());
 
         if(r.purchaseInfo() != null) {
             g.updatePurchaseInfo(r.purchaseInfo());
@@ -31,7 +31,7 @@ public final class GameMapper {
             
         return new GameDetails(g.id(), g.title(), g.platform(), g.genre(), g.description(),
             g.status(), g.favorite(), g.progress(), g.rating(), g.review(),
-            g.totalMinutes(), sessions, g.purchaseInfo());
+            g.totalMinutes(), sessions, g.purchaseInfo(), g.archived());
     }
 
     private static void requireFields(GameRequest r) {

@@ -1,7 +1,7 @@
 export const blankGame = {
   title: '', platform: 'PC', genre: '', description: '',
   status: 'BACKLOG', favorite: false, progress: 0, rating: '', review: '',
-  purchaseInfo: { purchasedOn: '', purchasedFrom: '', purchasePrice: '', purchaseStatus: '' },
+  purchaseInfo: { purchasedOn: '', purchasedFrom: '', purchasePrice: '', purchaseStatus: '' }, archived: false,
 }
 export const statusLabel = { BACKLOG: 'Backlog', PLAYING: 'Playing', COMPLETED: 'Completed' }
 // Copy only editable values into form state, not identity or session history.
@@ -35,16 +35,18 @@ export function toRequest(game) {
       purchasedFrom: game.purchaseInfo?.purchasedFrom ?? '',
       purchasePrice: game.purchaseInfo?.purchasePrice == null || game.purchaseInfo?.purchasePrice === '' ? null : Number(game.purchaseInfo?.purchasePrice),
       purchaseStatus: game.purchaseInfo?.purchaseStatus ?? ''
-    }
+    },
+    archived: game.archived
   }
 }
 
-export function filterGames(games, { search = '', status = 'ALL', favorites = false, sort = 'title' } = {}) {
+export function filterGames(games, { search = '', status = 'ALL', favorites = false, sort = 'title', archived = false } = {}) {
   const term = search.trim().toLowerCase()
-  return games.filter(g => (!favorites || g.favorite) &&
-    (status === 'ALL' || g.status === status) &&
+  return games.filter(g => g.archived === archived && (!favorites || g.favorite) &&
+    (archived || status === 'ALL' || g.status === status) &&
     `${g.title} ${g.platform} ${g.genre}`.toLowerCase().includes(term))
     .sort((a, b) => sort === 'time' ? b.totalMinutes - a.totalMinutes : a.title.localeCompare(b.title))
+   
 }
 
 export function formatTime(minutes) {
@@ -55,4 +57,3 @@ export function todayLocal() {
   const now = new Date()
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
-

@@ -26,6 +26,15 @@ public class GameService implements LibrarySummaryReader {
 
     public GameDetails get(long id) { return details(requireEntity(id)); }
 
+    public List<GameDetails> archivedGamesList() {
+        return repository.findAllByArchivedTrueOrderByTitleAscIdAsc().stream()
+        .map(GameService::details).toList();
+    }
+
+    public List<GameDetails> activeGamesList() {
+        return  repository.findAllByArchivedFalseOrderByTitleAscIdAsc().stream().map(GameService::details).toList();
+    }
+
     @Transactional
     public GameDetails create(GameRequest request) {
         Game game = GameMapper.fromRequest(request);

@@ -17,7 +17,7 @@ const headings = {
 
 const filters = [
   ['ALL', 'All games'], ['PLAYING', 'Playing'],
-  ['COMPLETED', 'Completed'], ['BACKLOG', 'Backlog'],
+  ['COMPLETED', 'Completed'], ['BACKLOG', 'Backlog'], ['ARCHIVED', 'Archived']
 ]
 
 export default function App() {
@@ -33,10 +33,13 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [reload, setReload] = useState(0)
+  const [archived, setArchived] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
-    gamesApi.list(controller.signal)
+
+    if(archived){     
+        gamesApi.getArchivedGames(controller.signal)
       .then(items => {
         if (!controller.signal.aborted) setGames(items)
       })
@@ -45,15 +48,29 @@ export default function App() {
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false)
+      })   
+    }
+    else{
+    gamesApi.getActiveGames(controller.signal)
+      .then(items => {
+        if (!controller.signal.aborted) setGames(items)
       })
-    return () => controller.abort()
-  }, [reload])
+      .catch(err => {
+        if (!controller.signal.aborted) setError(err.message)
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })   
+    }
+     return () => controller.abort()
+
+  }, [reload, archived])
 
   const library = games ?? []
   const stats = games === null ? null : summarizeGames(library)
   const selected = library.find(game => game.id === selectedId)
   const visible = filterGames(library, {
-    search, status, favorites: view === 'favorites', sort,
+    search, status, favorites: view === 'favorites', sort, archived
   })
   const disabled = busy || loading
 
@@ -133,6 +150,7 @@ export default function App() {
     )
   }
 
+
   function renderContent() {
     if (games === null) return null
 
@@ -191,9 +209,14 @@ export default function App() {
         </select></label>
       </div>
       <div className="filters" aria-label="Filter by status">
-        {filters.map(([id, label]) => <button key={id}
-          className={status === id ? 'chosen' : ''} aria-pressed={status === id}
-          onClick={() => setStatus(id)}>{label}</button>)}
+          {filters.map(([id, label]) =>{
+              const isChosen = id === 'ARCHIVED' ? archived : !archived && status === id
+              return (<button key={id}                  
+                className={ isChosen ? 'chosen' : ''} aria-pressed={isChosen}
+                onClick={() => setArchived(id === 'ARCHIVED') ?? setStatus(id)}>{label}
+              </button>
+          )}        
+        )}
       </div>
       {!loading && !error && !visible.length &&
         <p className="panel muted">No matching games. Add a game or change your filters.</p>}

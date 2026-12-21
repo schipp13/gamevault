@@ -21,24 +21,25 @@ public class Game {
     private String review;
     private final List<PlaySession> sessions;
     private PurchaseInfo purchaseInfo;
+    private boolean archived;
 
     // A null ID means a new game. Existing IDs and sessions come from persistence.
     public Game(Long id, String title, String platform, String genre,
                 String description, GameStatus status, boolean favorite,
                 int progress, Integer rating, String review,
-                List<PlaySession> sessions, PurchaseInfo purchaseInfo) {
+                List<PlaySession> sessions, PurchaseInfo purchaseInfo, boolean archived) {
                     
         this.id = id;
         this.sessions = new ArrayList<>(sessions);
         changeDetails(title, platform, genre, description, status, favorite,
-            progress, rating, review);
+            progress, rating, review, archived);
 
         this.purchaseInfo = purchaseInfo;
     }
 
     public void changeDetails(String title, String platform, String genre,
                               String description, GameStatus status, boolean favorite,
-                              int progress, Integer rating, String review) {
+                              int progress, Integer rating, String review, boolean archived) {
 
         // Validate everything before mutating anything.
         String cleanTitle = required(title, 120, "Title");
@@ -66,7 +67,9 @@ public class Game {
         this.favorite = favorite;
         this.progress = progress;
         this.rating = rating;
-        this.review = review;        
+        this.review = review;   
+        
+        this.archived = archived;     
     }
 
     public void updatePurchaseInfo(PurchaseInfo purchaseInfo) {
@@ -137,6 +140,7 @@ public class Game {
                     Comparator.nullsLast(Comparator.reverseOrder()))
         ).toList();
     }
-    public PurchaseInfo purchaseInfo(){ return purchaseInfo;}
+    public PurchaseInfo purchaseInfo(){ return purchaseInfo;}    
+    public boolean archived() {return archived; }
 
 }

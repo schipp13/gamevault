@@ -40,6 +40,9 @@ public class GameEntity {
     @Column(length = 2000) 
     private String review;
 
+    @Column(nullable = false)
+    private boolean archived;
+
     // One-to-many relationship with PlaySessionEntity, with cascade operations and orphan removal.
     @OneToMany(mappedBy = "game", 
     cascade = CascadeType.ALL, 
@@ -56,7 +59,7 @@ public class GameEntity {
 
     void applyDetails(String title, String platform, String genre,
                       String description, GameStatus status, boolean favorite,
-                      int progress, Integer rating, String review) {
+                      int progress, Integer rating, String review, boolean archived) {
 
         this.title = title;
         this.platform = platform;
@@ -67,6 +70,7 @@ public class GameEntity {
         this.progress = progress;
         this.rating = rating;
         this.review = review;
+        this.archived = archived;
     }
 
     void appendSession(PlaySessionEntity session) { 
@@ -114,5 +118,6 @@ public class GameEntity {
     public int progress() { return progress; }
     public Integer rating() { return rating; }
     public String review() { return review; }
+    public boolean archived() { return archived;}
     public List<PlaySessionEntity> sessions() { return List.copyOf(sessions); }
 }

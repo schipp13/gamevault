@@ -24,4 +24,6 @@ export const gamesApi = {
   addSession: (id, body) => request(`${base}/${id}/sessions`, { method: 'POST', body }),
   updateSession: (id, sessionId, body) => request(`${base}/${id}/sessions/${sessionId}`, { method: 'PUT', body }),
   removeSession: (id, sessionId) => request(`${base}/${id}/sessions/${sessionId}`, { method: 'DELETE' }),
+  getActiveGames: signal => request (`${base}/active`, { signal }),
+  getArchivedGames: signal => request(`${base}/archived`, { signal })
 }

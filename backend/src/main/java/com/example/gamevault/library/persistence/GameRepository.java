@@ -9,7 +9,13 @@ public interface GameRepository extends JpaRepository<GameEntity, Long> {
     @EntityGraph(attributePaths = "sessions")
     List<GameEntity> findAllByOrderByTitleAscIdAsc();
 
+    @EntityGraph(attributePaths = "sessions")
+    List<GameEntity> findAllByArchivedFalseOrderByTitleAscIdAsc();
+
     @Override
     @EntityGraph(attributePaths = "sessions")
     Optional<GameEntity> findById(Long id);
+
+    @EntityGraph(attributePaths = "sessions")
+    List<GameEntity> findAllByArchivedTrueOrderByTitleAscIdAsc();
 }

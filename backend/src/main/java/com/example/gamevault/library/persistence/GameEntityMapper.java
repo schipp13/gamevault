@@ -12,7 +12,7 @@ public final class GameEntityMapper {
             .map(s -> new PlaySession(s.id(), s.playedOn(), s.minutes())).toList();
 
         return new Game(e.id(), e.title(), e.platform(), e.genre(), e.description(),
-            e.status(), e.favorite(), e.progress(), e.rating(), e.review(), sessions, toDomain(e.getPurchaseInfo()));
+            e.status(), e.favorite(), e.progress(), e.rating(), e.review(), sessions, toDomain(e.getPurchaseInfo()), e.archived());
     }
 
     public static GameEntity newEntity(Game game) {
@@ -27,7 +27,7 @@ public final class GameEntityMapper {
     // Copy scalar values only. Never replace the managed collection or ID.
     public static void copyDetails(Game game, GameEntity entity) {
         entity.applyDetails(game.title(), game.platform(), game.genre(), game.description(),
-            game.status(), game.favorite(), game.progress(), game.rating(), game.review());
+            game.status(), game.favorite(), game.progress(), game.rating(), game.review(), game.archived());
 
         entity.setPurchaseInfo(toEmbeddable(game.purchaseInfo()));
     }

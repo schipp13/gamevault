@@ -8,6 +8,7 @@ import java.util.List;
 import com.example.gamevault.library.dto.*;
 import com.example.gamevault.library.service.GameService;
 
+
 @RestController
 @RequestMapping("/api/games")
 public class GameController {
@@ -16,6 +17,16 @@ public class GameController {
 
     @GetMapping
     public List<GameDetails> list() { return service.list(); }
+
+    @GetMapping("/active")
+    public List<GameDetails> getActiveGames() {
+        return service.activeGamesList();
+    }    
+
+    @GetMapping("/archived")
+    public List<GameDetails> getArchivedGames() {
+        return service.archivedGamesList();
+    }   
 
     @GetMapping("/{id}")
     public GameDetails get(@PathVariable("id") long id) { return service.get(id); }

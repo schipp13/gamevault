@@ -16,5 +16,6 @@ public record GameRequest(
     @NotNull @Min(0) @Max(100) Integer progress,
     @Min(1) @Max(5) Integer rating,
     @Size(max = 2000) String review,
-    @Valid PurchaseInfo purchaseInfo
+    @Valid PurchaseInfo purchaseInfo,
+    @NotNull Boolean archived
 ) {}

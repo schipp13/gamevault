@@ -12,13 +12,13 @@ class GameDomainTest {
     private Game game() {
         return new Game(7L, "Cinder Vale", "PC", "RPG", null,
             GameStatus.PLAYING, true, 60, 4, null,
-            List.of(new PlaySession(11L, LocalDate.of(2025, 1, 1), 90)), new PurchaseInfo(LocalDate.of(2025, 1, 1), "", new BigDecimal("39.99"), ""));
+            List.of(new PlaySession(11L, LocalDate.of(2025, 1, 1), 90)), new PurchaseInfo(LocalDate.of(2025, 1, 1), "", new BigDecimal("39.99"), ""), false);
     }
 
     @Test void failedUpdateLeavesStateUnchanged() {
         var game = game();
         assertThrows(LibraryRuleViolation.class, () -> game.changeDetails(
-            "Changed", "PC", "RPG", null, GameStatus.COMPLETED, true, 60, 4, null));
+            "Changed", "PC", "RPG", null, GameStatus.COMPLETED, true, 60, 4, null, false));
         assertEquals("Cinder Vale", game.title());
         assertEquals(GameStatus.PLAYING, game.status());
     }
